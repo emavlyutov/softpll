@@ -1,0 +1,50 @@
+################################################################################
+# cyclone4.qsf — Sample Quartus Prime assignments for soft_pll (Cyclone IV)
+################################################################################
+# Merge into your project or set as the project's assignments file.
+#
+# Timing constraints: use cyclone4.sdc (referenced below). Quartus reads
+# create_clock / false_path from SDC, not from this QSF.
+#
+# Top-level entity: soft_pll
+################################################################################
+
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+## Device — replace with your Cyclone IV device / package / speed
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY soft_pll
+
+##---------------------------------------------------------------------------
+## SDC timing (100 MHz sys_clk on port clk — see cyclone4.sdc)
+## Path: same directory as this QSF, or adjust relative to .qpf location.
+##---------------------------------------------------------------------------
+set_global_assignment -name SDC_FILE cyclone4.sdc
+
+##---------------------------------------------------------------------------
+## I/O standards — 3.3 V LVTTL examples (match bank VCCIO)
+##---------------------------------------------------------------------------
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ref_phase_valid
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to locked
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to square_out
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "reference_phase[0]"
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "phase_out[0]"
+#set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "sine_out[0]"
+
+##---------------------------------------------------------------------------
+## Pin locations — replace PIN_xxx with your PCB pinout
+##---------------------------------------------------------------------------
+#set_location_assignment PIN_M1 -to clk
+#set_location_assignment PIN_M2 -to rst
+#set_location_assignment PIN_M3 -to ref_phase_valid
+#set_location_assignment PIN_M4 -to locked
+#set_location_assignment PIN_M5 -to square_out
+#set_location_assignment PIN_N1 -to "reference_phase[0]"
+#set_location_assignment PIN_R1 -to "phase_out[0]"
+#set_location_assignment PIN_T1 -to "sine_out[0]"
+
+################################################################################

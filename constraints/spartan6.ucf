@@ -1,0 +1,56 @@
+################################################################################
+# spartan6.ucf — Sample ISE 14.x constraints for top entity soft_pll (Spartan-6)
+################################################################################
+# Usage: Add this file to your ISE project as the active UCF, or merge sections
+#        into your board-specific UCF.
+#
+# Replace all PIN_xx / Pxx placeholders with locations from your Spartan-6
+# package data sheet (Pinout / UCF Master).
+#
+# Default timing: 100 MHz system clock (10 ns period), 50% duty — same order as
+# the provided simulation testbench.
+################################################################################
+
+### Primary clock (required for meaningful PAR timing)
+NET "clk" TNM_NET = "TNM_sys_clk";
+TIMESPEC "TS_sys_clk" = PERIOD "TNM_sys_clk" 10 ns HIGH 50 %;
+
+### Optional: mark inputs driven from fabric/another clock as asynchronous to
+### sys_clk if your reference_phase truly comes from an unrelated domain.
+### Uncomment only when appropriate (otherwise STA may be too pessimistic).
+# NET "reference_phase*" TIG;
+# NET "ref_phase_valid" TIG;
+
+###---------------------------------------------------------------------------
+### Pinout — IOSTANDARD and LOC examples (3.3 V CMOS). Edit to your board.
+### Synthesis must preserve top-level port names: clk, rst, reference_phase,
+### ref_phase_valid, locked, phase_out, sine_out, square_out.
+###---------------------------------------------------------------------------
+
+## Single-ended inputs
+# NET "clk"               LOC = "P50" | IOSTANDARD = LVCMOS33;
+# NET "rst"               LOC = "P51" | IOSTANDARD = LVCMOS33;
+# NET "ref_phase_valid"   LOC = "P52" | IOSTANDARD = LVCMOS33;
+
+## Wide parallel inputs/outputs — expand 0..31 and 0..11 per generic defaults
+## (G_PHASE_WIDTH=32, G_SINE_WIDTH=12). Match your actual generic widths.
+# NET "reference_phase<0>"  LOC = "Pxx" | IOSTANDARD = LVCMOS33;
+# NET "reference_phase<1>"  LOC = "Pxx" | IOSTANDARD = LVCMOS33;
+# ... repeat through <31>
+
+# NET "phase_out<0>"  LOC = "Pxx" | IOSTANDARD = LVCMOS33;
+# ... through <31>
+
+# NET "sine_out<0>"  LOC = "Pxx" | IOSTANDARD = LVCMOS33;
+# ... through <11>
+
+## Single-ended outputs
+# NET "locked"      LOC = "Pyy" | IOSTANDARD = LVCMOS33;
+# NET "square_out"  LOC = "Pyy" | IOSTANDARD = LVCMOS33;
+
+###---------------------------------------------------------------------------
+### Notes
+### - If reference_phase and ref_phase_valid are registered outputs of logic
+###   in the same clk domain, you normally do *not* TIG them.
+### - For tighter timing, add OFFSET IN / OUT after pins are known.
+################################################################################

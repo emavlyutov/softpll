@@ -1,0 +1,60 @@
+################################################################################
+# lattice.pcf — Sample pin & timing constraints for top soft_pll
+################################################################################
+# Lattice flows differ by family (iCE40 PCF, ECP5 LPF, CrossLink-NX LDC, etc.).
+# This file uses **Lattice Diamond-style** PCF fragments many users recognize.
+# For iCE40 (Project IceStorm), use .pcf with set_io instead (see bottom).
+#
+# Top: soft_pll
+# Ports: clk rst reference_phase[G_PHASE_WIDTH-1:0] ref_phase_valid locked
+#        phase_out sine_out square_out
+################################################################################
+
+BLOCK RESETPATHS;
+BLOCK ASYNCPATHS;
+
+##------------------------------------------------------------------------------
+## Frequency declaration for timing — tool-dependent (may be ignored in some
+## open-source iCE40 flows; kept here as documentation for ~100 MHz sys_clk)
+##------------------------------------------------------------------------------
+# FREQUENCY PORT "clk" 100 MHz;
+
+##------------------------------------------------------------------------------
+## Diamond / general: locate comps to package pins (EXAMPLE sites — edit)
+## Syntax: LOCATE COMP "port_name" SITE "pin_name_from_floorplan";
+##------------------------------------------------------------------------------
+# LOCATE COMP "clk"             SITE "C1";
+# LOCATE COMP "rst"             SITE "C2";
+# LOCATE COMP "ref_phase_valid" SITE "C3";
+# LOCATE COMP "locked"          SITE "C4";
+# LOCATE COMP "square_out"     SITE "C5";
+
+## Bus members often use bracketed names (verify after synthesize — netlist browser)
+# LOCATE COMP "reference_phase[0]"  SITE "D1";
+# LOCATE COMP "reference_phase[1]"  SITE "D2";
+## ... G_PHASE_WIDTH pins
+
+# LOCATE COMP "phase_out[0]"  SITE "E1";
+## ...
+
+# LOCATE COMP "sine_out[0]"  SITE "F1";
+## ... G_SINE_WIDTH pins
+
+##------------------------------------------------------------------------------
+## Bank IO voltage — set per IO bank used
+##------------------------------------------------------------------------------
+# IOBUF GROUP "BANK0" IO_TYPE=LVCMOS33;
+
+################################################################################
+# iCE40 / IceStorm minimal example (uncomment and adapt if using icepack/nextpnr)
+################################################################################
+## set_io clk              B10
+## set_io rst              A5
+## set_io ref_phase_valid  A6
+## set_io locked           B6
+## set_io square_out       C7
+## set_io reference_phase[0]  D8
+## ... map all indices used on your package
+
+################################################################################
+
